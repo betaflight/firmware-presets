@@ -45,7 +45,7 @@
 #$ DESCRIPTION: - [UAV Tech Discord](https://discordapp.com/invite/rCCzgeT)
 #$ DESCRIPTION: - [Take it to the NEXT LEVEL!](https://theuavtech.com/tuning)
 #$ DESCRIPTION:
-#$ WARNING: Prior to selecting the "RPM Filter" or "Dynamic Idle" options, Bi-Directional DSHOT must be set up for your quad.  If you have not set it up yet, click "CANCEL" and set it up first (PROPS OFF to test).  If you have NOT selected the "RPM Filter" or "Dynamic Idle" options, YOU CAN IGNORE THIS MESSAGE.
+#$ WARNING: Before using RPM Filter or Dynamic Idle, select a DShot protocol compatible with your ESC and PID loop rate (not PWM), enable bidirectional DShot, and verify valid RPM telemetry from every motor in the Motors tab with the propellers removed. This preset can set DShot600. For older EFM8BB1 (L) ESCs with bidirectional DShot support, Betaflight recommends DShot150 with a 2 kHz PID loop. After applying the preset, change the motor protocol in the Motors tab to DShot150 and verify RPM telemetry again before arming. Do not arm if telemetry is invalid or missing.
 #$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/207
 #$ INCLUDE: presets/2026.6/tune/defaults.txt
 #$ INCLUDE: presets/2026.6/filters/defaults.txt
@@ -69,7 +69,7 @@ set anti_gravity_gain = 110
 set pidsum_limit = 1000
 set pidsum_limit_yaw = 1000
 
-#$ OPTION_GROUP BEGIN: Choose ONE Filter option (+ RPM filter if desired)
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Choose one filter option
     #$ OPTION BEGIN (UNCHECKED): low Build Quality
         # -- ADDER: For HIGH gyro vibration builds --
         set simplified_gyro_filter = ON
@@ -106,6 +106,9 @@ set pidsum_limit_yaw = 1000
         set yaw_lowpass_hz = 0
     #$ OPTION END
 
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: RPM filtering
     #$ OPTION BEGIN (UNCHECKED): ... + enable RPM filter (if supported)
         # -- ADDER: Enabled RPM filtering --
         set motor_pwm_protocol = DSHOT600
