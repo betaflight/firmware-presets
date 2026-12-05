@@ -48,6 +48,9 @@
 
 set motor_poles = 12
 
+# RPM filtering remains off unless selected independently.
+set rpm_filter_harmonics = 0
+
 # -- PID Settings --
 set simplified_d_gain = 140
 set simplified_pi_gain = 100
@@ -133,6 +136,7 @@ set pidsum_limit_yaw = 1000
 #$ OPTION_GROUP BEGIN: Prop Wash Performance Booster ...
     #$ OPTION BEGIN (UNCHECKED): Dynamic Idle (ESC bi-directional Dshot required)
         # -- ADDER: Enabling Dynamic Idle --
+        set dshot_bidir = ON
         set dyn_idle_min_rpm = 40
     #$ OPTION END
 #$ OPTION_GROUP END
