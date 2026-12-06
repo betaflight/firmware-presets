@@ -18,7 +18,7 @@
 #$ DESCRIPTION:
 #$ DESCRIPTION: Description:
 #$ DESCRIPTION: -----------
-#$ DESCRIPTION: Base tune for a "Whoop"-style quadcopter.  Good for 1S or 2S Whoops.  The base preset (no Options selected) assumes you have your ESCs set to use 48K PWM. If your ESC PWM frequency is set to 24K or 96K, check out the Options above and select 24k or 96k.  If you don't know what some of the Optional preset features mean, click the links below for videos on each.  Also, check out the "Discussions" button below if you want to see what settings this preset changes (screenshots).
+#$ DESCRIPTION: Base tune for a "Whoop"-style quadcopter.  Good for 1S or 2S Whoops.  The base preset (no Options selected) assumes you have your ESCs set to use 48K PWM. If your ESC PWM frequency is set to 24K or 96K, check out the Options above and select 24k or 96k.  If you don't know what some of the Optional preset features mean, click the links below for videos on each. The Discussions button links to the original preset discussion. Older screenshots may not reflect the current Betaflight 2026.6 settings.
 #$ DESCRIPTION:
 #$ DESCRIPTION: <img src="https://i0.wp.com/theuavtech.com/wp-content/uploads/2020/10/icon-150x150-1.png" width="100px" style="margin-left: auto; margin-right: auto; display: block;"/>
 #$ DESCRIPTION:
@@ -41,7 +41,7 @@
 #$ DESCRIPTION: - [UAV Tech Discord](https://discordapp.com/invite/rCCzgeT)
 #$ DESCRIPTION: - [Take it to the NEXT LEVEL!](https://theuavtech.com/tuning)
 #$ DESCRIPTION:
-#$ WARNING: Before using RPM Filter or Dynamic Idle, select a DShot protocol compatible with your ESC and PID loop rate (not PWM), enable bidirectional DShot, and verify valid RPM telemetry from every motor in the Motors tab with the propellers removed. This preset can set DShot300. For older EFM8BB1 (L) ESCs with bidirectional DShot support, Betaflight recommends DShot150 with a 2 kHz PID loop. After applying the preset, change the motor protocol in the Motors tab to DShot150 and verify RPM telemetry again before arming. Do not arm if telemetry is invalid or missing.
+#$ WARNING: Before using RPM Filter or Dynamic Idle, select a DShot protocol compatible with your ESC and PID loop rate (not PWM), enable bidirectional DShot, and verify valid RPM telemetry from every motor in the Motors tab with the propellers removed. This preset can set DShot300. Only if you use older EFM8BB1 (L) ESCs that support bidirectional DShot: after applying the preset, select DShot150 in the Motors tab, set the PID loop to 2 kHz, and recheck RPM telemetry before arming. Other ESCs should use a DShot protocol compatible with the ESC and PID loop rate; DShot150 is not required for those ESCs. Do not arm if telemetry is invalid or missing.
 #$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/210
 #$ INCLUDE: presets/2026.6/tune/defaults.txt
 #$ INCLUDE: presets/2026.6/filters/defaults.txt
@@ -112,7 +112,6 @@ set pidsum_limit_yaw = 1000
         set motor_pwm_protocol = DSHOT300
         set dshot_bidir = ON
         set rpm_filter_harmonics = 2
-        set dyn_notch_count = 2
     #$ OPTION END
 #$ OPTION_GROUP END
 
