@@ -55,9 +55,7 @@ set d_max_advance = 0
 
 # -- PIDsum limits (default)--
 
-# -- Antigravity--
-set anti_gravity_gain = 4000
-
+# -- Antigravity (default) --
 # -- Absolute control (off, default) --
 # -- Accecleration limits (off, default) --
 # -- Angle and Horizon mode tuning (default) --
