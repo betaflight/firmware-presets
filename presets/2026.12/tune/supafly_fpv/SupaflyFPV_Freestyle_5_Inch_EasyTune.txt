@@ -4,8 +4,7 @@
 #$ STATUS: OFFICIAL
 #$ KEYWORDS: Supafly, SupaflyFPV, 4S, 6S, Freestyle, 5 inch, 5"
 #$ AUTHOR: SupaflyFPV
-#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/599
-
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/630
 #$ PARSER: MARKED
 
 #$ DESCRIPTION: <a href="https://supaflyfpv.com"><img src="https://supaflyfpv.com/wp-content/uploads/2025/11/SupaFly-Logo-07-01-25.svg" width="220px" style="margin-left: auto; margin-right: auto; display: block;"/></a>
