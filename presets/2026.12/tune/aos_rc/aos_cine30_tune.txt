@@ -82,7 +82,9 @@ set dyn_idle_p_gain = 40
     #$ OPTION BEGIN (CHECKED): AOS Filters (Recommended)
         #$ INCLUDE: presets/2026.12/filters/aos_rc/aos_cine30_filters.txt
     #$ OPTION END
+#$ OPTION_GROUP END
 
+#$ OPTION_GROUP BEGIN (EXCLUSIVE): RPM filter weights
     #$ OPTION BEGIN (UNCHECKED): RPM Filter Weights for triblade props
         set rpm_filter_weights = 100, 0, 80
     #$ OPTION END
@@ -90,7 +92,6 @@ set dyn_idle_p_gain = 40
     #$ OPTION BEGIN (UNCHECKED): RPM Filter Weights for other props
         set rpm_filter_weights = 100, 100, 100
     #$ OPTION END
-
 #$ OPTION_GROUP END
 
 # -- Motors --
@@ -101,7 +102,9 @@ set dyn_idle_p_gain = 40
         beacon RX_SET
         set beeper_dshot_beacon_tone = 3
     #$ OPTION END
+#$ OPTION_GROUP END
 
+#$ OPTION_GROUP BEGIN (EXCLUSIVE): Motor poles
     #$ OPTION BEGIN (UNCHECKED): 12 pole motors (Some 15-16mm motors have 12 poles)
         set motor_poles = 12
     #$ OPTION END
@@ -109,7 +112,6 @@ set dyn_idle_p_gain = 40
     #$ OPTION BEGIN (UNCHECKED): 14 pole motors (Some 15-16mm motors have 14 poles)
         set motor_poles = 14
     #$ OPTION END
-
 #$ OPTION_GROUP END
 
 # -- Rates --
