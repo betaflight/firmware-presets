@@ -9,6 +9,7 @@
 #$ DESCRIPTION: Optionally enable Mag, default is off unless validated
 #$ DESCRIPTION: A detected Mag is always used in 2026.12, so mag_hardware is set to NONE unless the Mag option is selected
 #$ DESCRIPTION: GPS_RESCUE and failsafe landings now disarm on touchdown
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/631
 
 set gps_provider = UBLOX
 set gps_sbas_mode = NONE
