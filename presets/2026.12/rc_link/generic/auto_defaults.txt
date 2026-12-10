@@ -5,6 +5,7 @@
 #$ KEYWORDS: defaults, automatic, rc, smoothing, reset
 #$ AUTHOR: Betaflight
 #$ DESCRIPTION: Resets RC smoothing settings to Betaflight 2026.12 defaults without changing RC link or feedforward settings.
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/628
 #$ HIDDEN: true
 
 set rc_smoothing = ON

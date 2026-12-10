@@ -8,6 +8,7 @@
 #$ DESCRIPTION: WARNING: Overwrites all settings mentioned below to defaults.  The User cannot retain their previous values.
 #$ DESCRIPTION: WARNING: Tune authors must explicitly set these values to something other than default if needed for the tune.
 #$ DESCRIPTION: DOES NOT reset rates, filters, rc_smoothing, and many other parameters.
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/628
 #$ PRIORITY: 0
 
 # THE FOLLOWING PARAMETERS ARE CONTROLLED

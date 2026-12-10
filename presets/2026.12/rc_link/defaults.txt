@@ -6,6 +6,7 @@
 #$ AUTHOR: Betaflight
 #$ DESCRIPTION: Resets RC related settings to defaults
 #$ DESCRIPTION: Betaflight 2026.12 automatically handles the detected link rate; rate-specific feedforward overrides are generally unnecessary.
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/628
 #$ PRIORITY: 0
 
 # NOTE TO AUTHORS: Always include this Preset in any RC Preset
