@@ -2,6 +2,8 @@
 #$ FIRMWARE_VERSION: 4.3
 #$ FIRMWARE_VERSION: 4.4
 #$ FIRMWARE_VERSION: 4.5
+#$ FIRMWARE_VERSION: 2025.12
+#$ FIRMWARE_VERSION: 2026.6
 #$ CATEGORY: RATES
 #$ STATUS: EXPERIMENTAL
 #$ KEYWORDS: rates, freestyle, juicy, sbang, zoeFPV, zoe, 3d, upside down, sugarK
@@ -16,6 +18,8 @@
 #$ DESCRIPTION: Zoes legendary rate profile that she’s used for years, along with 2 variations of it depending on your own style and feel, plus KittFPV’s rates for a more linear and locked in experience. 
 #$ DESCRIPTION: Each rate has been tested for it’s ability to do chaotic 3D maneuvers, and for tight tic-tocs.
 #$ DESCRIPTION: 
+#$ DESCRIPTION: On 2025.12 and later, keep `thr_hover` at 50 (the default) in every rate profile. In 3D mode, centre stick gives `thr_hover`. This preset can't set it, because 4.5 rejects the line.
+#$ DESCRIPTION:
 #$ DESCRIPTION: [YouTube](www.youtube.com/@ZoeFPV)
 #$ DESCRIPTION: 
 #$ DESCRIPTION: [Instagram](https://www.instagram.com/zoefpv/)
