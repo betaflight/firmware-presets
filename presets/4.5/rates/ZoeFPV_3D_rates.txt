@@ -18,7 +18,7 @@
 #$ DESCRIPTION: Zoes legendary rate profile that she’s used for years, along with 2 variations of it depending on your own style and feel, plus KittFPV’s rates for a more linear and locked in experience. 
 #$ DESCRIPTION: Each rate has been tested for it’s ability to do chaotic 3D maneuvers, and for tight tic-tocs.
 #$ DESCRIPTION: 
-#$ DESCRIPTION: On 2025.12 and later, keep `thr_hover` at 50 (the default) in every rate profile. In 3D mode, centre stick gives `thr_hover`. This preset can't set it, because 4.5 rejects the line.
+#$ DESCRIPTION: On 2025.12 and later, keep `thr_mid` and `thr_hover` at 50 (the defaults) in every rate profile. In 3D mode, centre stick then gives `thr_hover`. This preset cannot set `thr_hover`, because 4.5 rejects the line.
 #$ DESCRIPTION:
 #$ DESCRIPTION: [YouTube](www.youtube.com/@ZoeFPV)
 #$ DESCRIPTION: 
@@ -97,4 +97,4 @@ set pitch_srate = 62
 set yaw_srate = 43
 
 # restore original rateprofile selection
-rateprofile 2
+rateprofile 2
