@@ -54,6 +54,12 @@ const OptionsDirectives = {
     EXCLUSIVE_OPTION_GROUP: "(exclusive)",
 }
 
+const SkipIfMissingDirectives = {
+    SKIP_IF_MISSING_DIRECTIVE: "skip_if_missing",
+    BEGIN_SKIP_IF_MISSING_DIRECTIVE: "skip_if_missing begin",
+    END_SKIP_IF_MISSING_DIRECTIVE: "skip_if_missing end",
+}
+
 const settings = {
     MetapropertyDirective: "#$",
 
@@ -64,11 +70,14 @@ const settings = {
 
     OptionsDirectives : Object.freeze(OptionsDirectives),
 
+    SkipIfMissingDirectives : Object.freeze(SkipIfMissingDirectives),
+
     PresetStatusEnum : Object.freeze(PresetStatusEnum),
     ParserEnum : Object.freeze(ParserEnum),
 
     presetsDir: "presets",
     presetsFileEncoding: "utf-8",
+    firmwareSettingsDir: "indexer/firmware_settings",
 
     presetsFileMetadata: Object.freeze({
         title:                {type: MetadataTypes.STRING,           optional: false  },

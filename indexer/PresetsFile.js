@@ -3,6 +3,10 @@
 const readline = require('readline');
 const fs = require("fs");
 const crypto = require('crypto');
+const path = require("path");
+
+// version -> Set of setting names, read once from indexer/firmware_settings/<version>.txt
+const firmwareSettingsCache = {};
 
 class PresetsFile
 {
@@ -17,6 +21,9 @@ class PresetsFile
         this.optionGroups = [];
         this._currentOption = undefined;
         this._currentOptionGroup = undefined;
+        this._skipBlockLine = undefined;
+        this._skipSettings = [];
+        this._skipIncludes = [];
 
         const binaryFileContent = fs.readFileSync(this.fullPath);
         let sum = crypto.createHash('sha256');
@@ -40,6 +47,9 @@ class PresetsFile
         delete this._settings;
         delete this._currentOption;
         delete this._currentOptionGroup;
+        delete this._skipBlockLine;
+        delete this._skipSettings;
+        delete this._skipIncludes;
         delete this.options;
         delete this.optionGroups;
         delete this.description;
@@ -70,6 +80,81 @@ class PresetsFile
         if (undefined !== this._currentOptionGroup) {
             this._addError(`Missing ${this._settings.OptionsDirectives.END_OPTION_GROUP_DIRECTIVE} for ${this._currentOptionGroup.name}`);
         }
+
+        if (undefined !== this._skipBlockLine) {
+            this._addError(`line ${this._skipBlockLine}, missing ${this._settings.SkipIfMissingDirectives.END_SKIP_IF_MISSING_DIRECTIVE.toUpperCase()}`);
+        }
+
+        this._checkSkipIfMissingSettings();
+    }
+
+    // Settings in a block must exist in a full build, otherwise a typo would be skipped silently.
+    _checkSkipIfMissingSettings()
+    {
+        const settingsToCheck = [...this._skipSettings];
+
+        for (const include of this._skipIncludes) {
+            for (const name of PresetsFile._collectSetCommands(include.path, new Set())) {
+                settingsToCheck.push({ line: include.line, name: name });
+            }
+        }
+
+        if (0 === settingsToCheck.length || !Array.isArray(this.firmware_version)) {
+            return;
+        }
+
+        const blockName = this._settings.SkipIfMissingDirectives.SKIP_IF_MISSING_DIRECTIVE.toUpperCase();
+
+        for (const version of this.firmware_version) {
+            const known = PresetsFile._loadFirmwareSettings(version, this._settings);
+
+            if (!known) {
+                this._addError(`no settings list for firmware ${version} to check the ${blockName} block; run: node indexer/update_firmware_settings.js ${version}`);
+                continue;
+            }
+
+            for (const setting of settingsToCheck) {
+                if (!known.has(setting.name)) {
+                    this._addError(`line ${setting.line}, '${setting.name}' is not a setting of firmware ${version}, not even in a full build`);
+                }
+            }
+        }
+    }
+
+    static _collectSetCommands(filePath, visited)
+    {
+        if (visited.has(filePath) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+            return [];
+        }
+        visited.add(filePath);
+
+        const names = [];
+
+        for (const rawLine of fs.readFileSync(filePath, "utf-8").split("\n")) {
+            const line = rawLine.trim();
+            const setMatch = /^set\s+([^\s=]+)/i.exec(line);
+            const includeMatch = /^#\$\s*include:\s*(\S+)$/i.exec(line);
+
+            if (setMatch) {
+                names.push(setMatch[1].toLowerCase());
+            } else if (includeMatch) {
+                names.push(...PresetsFile._collectSetCommands(includeMatch[1], visited));
+            }
+        }
+
+        return names;
+    }
+
+    static _loadFirmwareSettings(version, settings)
+    {
+        if (!(version in firmwareSettingsCache)) {
+            const file = path.join(settings.firmwareSettingsDir, `${version}.txt`);
+            firmwareSettingsCache[version] = fs.existsSync(file)
+                ? new Set(fs.readFileSync(file, "utf-8").split("\n").map(line => line.trim()).filter(line => line && !line.startsWith("#")))
+                : null;
+        }
+
+        return firmwareSettingsCache[version];
     }
 
     _isEmptyProperty(property)
@@ -88,6 +173,8 @@ class PresetsFile
             line = line.trim();
             if (line.startsWith(this._settings.MetapropertyDirective)) {
                 this._processMetapropertyLine(line);
+            } else if (undefined !== this._skipBlockLine) {
+                this._processSkipIfMissingBlockLine(line);
             }
 
             this._currentLine++;
@@ -112,6 +199,10 @@ class PresetsFile
                 line = line.slice(lineBeginning.length).trim(); // (Title: foo) -> (foo)
                 this._processProperty(property, line);
                 isProperty = true;
+
+                if ("include" === property && undefined !== this._skipBlockLine) {
+                    this._skipIncludes.push({ line: this._currentLine, path: line });
+                }
             } else if (lowCaseLine.startsWith(wrongLineBeginning)) {
                 isPropertyMissingSemicolon = true;
             }
@@ -122,7 +213,9 @@ class PresetsFile
             isOptionDirective = true;
         }
 
-        if (!isProperty && !isOptionDirective) {
+        if (!isProperty && !isOptionDirective && lowCaseLine.startsWith(this._settings.SkipIfMissingDirectives.SKIP_IF_MISSING_DIRECTIVE)) {
+            this._processSkipIfMissingDirective(line, lowCaseLine);
+        } else if (!isProperty && !isOptionDirective) {
             if (isPropertyMissingSemicolon) {
                 this._addError(`line ${this._currentLine}, property missing ":"`);
             } else {
@@ -131,9 +224,50 @@ class PresetsFile
         }
     }
 
+    _processSkipIfMissingDirective(line, lowCaseLine)
+    {
+        const directives = this._settings.SkipIfMissingDirectives;
+        const directive = lowCaseLine.replace(/\s+/g, " ");
+
+        if (directive === directives.BEGIN_SKIP_IF_MISSING_DIRECTIVE) {
+            if (undefined !== this._skipBlockLine) {
+                this._addError(`line ${this._currentLine}, nested ${directives.BEGIN_SKIP_IF_MISSING_DIRECTIVE.toUpperCase()}; the block opened on line ${this._skipBlockLine} is not closed`);
+            } else {
+                this._skipBlockLine = this._currentLine;
+            }
+        } else if (directive === directives.END_SKIP_IF_MISSING_DIRECTIVE) {
+            if (undefined === this._skipBlockLine) {
+                this._addError(`line ${this._currentLine}, ${directives.END_SKIP_IF_MISSING_DIRECTIVE.toUpperCase()} found but no block to close`);
+            } else {
+                this._skipBlockLine = undefined;
+            }
+        } else {
+            this._addError(`line ${this._currentLine}, unknown preset directive: '${line}'; use #$ ${directives.BEGIN_SKIP_IF_MISSING_DIRECTIVE.toUpperCase()} or #$ ${directives.END_SKIP_IF_MISSING_DIRECTIVE.toUpperCase()}`);
+        }
+    }
+
+    _processSkipIfMissingBlockLine(line)
+    {
+        if ("" === line || line.startsWith("#")) {
+            return;
+        }
+
+        const match = /^set\s+([^\s=]+)/i.exec(line);
+
+        if (match) {
+            this._skipSettings.push({ line: this._currentLine, name: match[1].toLowerCase() });
+        } else {
+            this._addError(`line ${this._currentLine}, only set commands are allowed in a ${this._settings.SkipIfMissingDirectives.SKIP_IF_MISSING_DIRECTIVE.toUpperCase()} block: '${line}'`);
+        }
+    }
+
     _processOptionDirective(line)
     {
         const lowCaseLine = line.toLowerCase();
+
+        if (undefined !== this._skipBlockLine) {
+            this._addError(`line ${this._currentLine}, option directive inside the ${this._settings.SkipIfMissingDirectives.SKIP_IF_MISSING_DIRECTIVE.toUpperCase()} block opened on line ${this._skipBlockLine}`);
+        }
 
         if (lowCaseLine.startsWith(this._settings.OptionsDirectives.BEGIN_OPTION_DIRECTIVE)) {
             this._processOptionBeginDirective(line, lowCaseLine);
