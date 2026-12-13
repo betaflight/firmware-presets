@@ -5,7 +5,7 @@
 // table of src/main/cli/settings.c of any release of the version (4.5.0 ... 4.5.5), whatever #ifdef it
 // sits under, so the list is a superset of every target's settings.
 //
-// Usage: node indexer/update_firmware_settings.js [version ...]
+// Usage (Node 18 or newer): node indexer/update_firmware_settings.js [version ...]
 // With no version, it updates the lists of every folder in presets/.
 
 const fs = require("fs");
@@ -24,6 +24,11 @@ function releaseTags() {
         .split("\n")
         .map((line) => line.split("refs/tags/")[1])
         .filter((tag) => tag && /^\d+\.\d+\.\d+$/.test(tag));
+}
+
+if (typeof fetch !== "function") {
+    console.error("update_firmware_settings.js needs Node 18 or newer (global fetch)");
+    process.exit(1);
 }
 
 async function fetchText(url) {
@@ -53,7 +58,7 @@ function parseValueTable(settingsC, paramNames, tag) {
     const table = settingsC.slice(start, settingsC.indexOf("\n};", start));
     const names = new Set();
 
-    for (const match of table.matchAll(/^\s*\{\s*("[a-z0-9_]+"|PARAM_NAME_\w+)\s*,/gm)) {
+    for (const match of table.matchAll(/^\s*\{\s*("[A-Za-z0-9_]+"|PARAM_NAME_\w+)\s*,/gm)) {
         const token = match[1];
         if (token.startsWith('"')) {
             names.add(token.slice(1, -1));
@@ -64,7 +69,7 @@ function parseValueTable(settingsC, paramNames, tag) {
         }
     }
 
-    for (const match of table.matchAll(/^\s*\{\s*"([a-z0-9_]+)"\s+STR\(N\)\s+"([A-Za-z0-9_]+)"\s*,/gm)) {
+    for (const match of table.matchAll(/^\s*\{\s*"([A-Za-z0-9_]+)"\s+STR\(N\)\s+"([A-Za-z0-9_]+)"\s*,/gm)) {
         for (let n = 1; n <= MAX_GYRO_COUNT; n++) {
             names.add(`${match[1]}${n}${match[2]}`);
         }

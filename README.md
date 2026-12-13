@@ -332,7 +332,7 @@ Put such `set` commands in a `SKIP_IF_MISSING` block:
 #$ OPTION END
 ```
 
-- The check (`node indexer/check.js`) makes sure every setting in a block, included presets too, exists in a full firmware build of each `FIRMWARE_VERSION` of the preset, so a typo is not hidden. The lists are in `indexer/firmware_settings/<version>.txt`, made from `src/main/cli/settings.c` of every release of that version. After a new firmware release, update them with `node indexer/update_firmware_settings.js [version ...]`.
+- The check (`node indexer/check.js`) makes sure every setting in a block, included presets too, exists in a full firmware build of each `FIRMWARE_VERSION` of the preset, so a typo is not hidden. The lists are in `indexer/firmware_settings/<version>.txt`, made from `src/main/cli/settings.c` of every release of that version. After a new firmware release, update them with `node indexer/update_firmware_settings.js [version ...]` (Node 18 or newer).
 - Configurators without SKIP_IF_MISSING support skip the `#$ SKIP_IF_MISSING` lines like any unknown directive and send the `set` commands as before.
 
 ## Credits

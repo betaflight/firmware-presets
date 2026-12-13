@@ -150,7 +150,7 @@ class PresetsFile
         if (!(version in firmwareSettingsCache)) {
             const file = path.join(settings.firmwareSettingsDir, `${version}.txt`);
             firmwareSettingsCache[version] = fs.existsSync(file)
-                ? new Set(fs.readFileSync(file, "utf-8").split("\n").map(line => line.trim()).filter(line => line && !line.startsWith("#")))
+                ? new Set(fs.readFileSync(file, "utf-8").split("\n").map(line => line.trim().toLowerCase()).filter(line => line && !line.startsWith("#")))
                 : null;
         }
 

@@ -221,6 +221,7 @@ gyro_1_align_pitch
 gyro_1_align_roll
 gyro_1_align_yaw
 gyro_1_bustype
+gyro_1_i2cBus
 gyro_1_i2c_address
 gyro_1_sensor_align
 gyro_1_spibus
@@ -228,6 +229,7 @@ gyro_2_align_pitch
 gyro_2_align_roll
 gyro_2_align_yaw
 gyro_2_bustype
+gyro_2_i2cBus
 gyro_2_i2c_address
 gyro_2_sensor_align
 gyro_2_spibus
