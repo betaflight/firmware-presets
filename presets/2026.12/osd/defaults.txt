@@ -8,3 +8,5 @@
 #$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/628
 defaults group_id 501 nosave # PG_OSD_CONFIG
 defaults group_id 2045 nosave # PG_OSD_ELEMENT_CONFIG
+defaults group_id 568 nosave # PG_OSD_NAV_MAP_CONFIG
+defaults group_id 2044 nosave # PG_OSD_CUSTOM_TEXT_CONFIG
