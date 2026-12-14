@@ -95,7 +95,7 @@ class PresetsFile
 
         for (const include of this._skipIncludes) {
             for (const name of PresetsFile._collectSetCommands(include.path, new Set())) {
-                settingsToCheck.push({ line: include.line, name: name });
+                settingsToCheck.push({ line: `${include.line} (${include.path})`, name: name });
             }
         }
 
