@@ -21,7 +21,7 @@ set gps_use_3d_speed = OFF
 set gps_sbas_integrity = OFF
 set gps_ublox_utc_standard = AUTO
 
-set gps_rescue_min_start_dist = 30
+set gps_rescue_min_start_dist = 15
 set gps_rescue_alt_mode = MAX_ALT
 set gps_rescue_initial_climb = 10
 set gps_rescue_ascend_rate = 750
@@ -34,20 +34,29 @@ set gps_rescue_pitch_cutoff = 75
 
 set gps_rescue_descent_dist = 20
 set gps_rescue_descend_rate = 150
-set gps_rescue_landing_alt = 4
 set gps_rescue_disarm_threshold = 30
 
-set gps_rescue_throttle_min = 1100
-set gps_rescue_throttle_max = 1700
-set gps_rescue_throttle_hover = 1275
+set ap_landing_altitude_m = 4
+set ap_hover_throttle = 1275
+set ap_throttle_min = 1100
+set ap_throttle_max = 1700
+
+set ap_altitude_p = 15
+set ap_altitude_i = 15
+set ap_altitude_d = 15
+set ap_altitude_f = 15
+
+set ap_position_p = 30
+set ap_position_i = 30
+set ap_position_d = 30
+set ap_position_a = 30
+set ap_position_cutoff = 80
+set ap_max_angle = 50
 
 set gps_rescue_allow_arming_without_fix = OFF
 set gps_rescue_sanity_checks = RESCUE_SANITY_FS_ONLY
 set gps_rescue_min_sats = 8
 
-set gps_rescue_throttle_p = 15
-set gps_rescue_throttle_i = 15
-set gps_rescue_throttle_d = 20
 set gps_rescue_velocity_p = 8
 set gps_rescue_velocity_i = 40
 set gps_rescue_velocity_d = 12
