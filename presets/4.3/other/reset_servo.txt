@@ -1,10 +1,14 @@
-#$ TITLE: Reset 4.3 Stats
+#$ TITLE: Reset Servo settings
 #$ FIRMWARE_VERSION: 4.3
+#$ FIRMWARE_VERSION: 4.4
+#$ FIRMWARE_VERSION: 4.5
+#$ FIRMWARE_VERSION: 2025.12
+#$ FIRMWARE_VERSION: 2026.6
 #$ CATEGORY: OTHER
 #$ STATUS: OFFICIAL
-#$ KEYWORDS: defaults, reset statistics, stats
+#$ KEYWORDS: defaults, reset, servo, smix
 #$ AUTHOR: Betaflight
-#$ DESCRIPTION: Resets the 4.3 servo settings back to defaults
+#$ DESCRIPTION: Resets the servo settings and the servo mixer back to defaults
 
 # reset servo
 servo 0 1000 2000 1500 100 -1

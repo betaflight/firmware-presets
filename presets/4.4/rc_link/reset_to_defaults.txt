@@ -1,5 +1,6 @@
 #$ TITLE: Reset ALL RC link related settings
 #$ FIRMWARE_VERSION: 4.4
+#$ FIRMWARE_VERSION: 4.5
 #$ CATEGORY: RC_LINK
 #$ STATUS: OFFICIAL
 #$ KEYWORDS: defaults, reset, rc link, rc_link
