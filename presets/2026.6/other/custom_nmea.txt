@@ -35,6 +35,8 @@
 
 #disable gps auto config
 set gps_auto_config = OFF
+set gps_provider = NMEA
+feature GPS
 
 #$ OPTION_GROUP BEGIN: OUTPUT messages (needed once)
 	#$ OPTION BEGIN (UNCHECKED): Mediatek 

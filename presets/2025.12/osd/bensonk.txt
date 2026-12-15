@@ -14,7 +14,7 @@
 # Common settings
 
 set osd_units = METRIC
-set osd_warn_bitmask = 274431
+set osd_warn_bitmask = 798719
 set osd_rssi_alarm = 20
 set osd_link_quality_alarm = 70
 set osd_rssi_dbm_alarm = -95

@@ -7,6 +7,7 @@
 #$ AUTHOR: Betaflight
 #$ DESCRIPTION: Resets all RC Link related parameters to 2025.12 and 2026.6 defaults.
 #$ DESCRIPTION: Does NOT reset serial port settings or Rx Link mode (TAER / AETR etc).
+#$ DESCRIPTION: Sets the receiver provider to CRSF, the default on builds that include CRSF.
 #$ WARNING: This presets resets settings for ALL protocols and unbinds SPI receivers.
 #$ PRIORITY: 0
 
@@ -15,7 +16,7 @@ set feedforward_smooth_factor = 65
 set feedforward_jitter_factor = 7
 set rc_smoothing = ON
 
-set serialrx_provider = SPEK1024
+set serialrx_provider = CRSF
 set serialrx_inverted = OFF
 set spektrum_sat_bind = 0
 set spektrum_sat_bind_autoreset = ON
