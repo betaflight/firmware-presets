@@ -33,10 +33,15 @@
 #$ DESCRIPTION: module.
 #$ DESCRIPTION: Betaflight 4.5 to 2026.12 sends only one command each time the GPS connects.
 #$ DESCRIPTION: The next one waits until the GPS link has timed out, which looks like a firmware bug.
-#$ DESCRIPTION: So with a baud rate option, the module changes rate and the link stops, because
-#$ DESCRIPTION: the port is still at the old rate. The update rate command is then sent at the
-#$ DESCRIPTION: old rate, and the module does not read it. Set the port to the new rate to get
-#$ DESCRIPTION: GPS data back. The update rate stays at the module's default.
+#$ DESCRIPTION: For this reason, each option sends one command. To set the baud rate and the
+#$ DESCRIPTION: update rate, apply this preset two times: first with a baud rate option, then
+#$ DESCRIPTION: with an update rate option. After the baud rate option, the GPS data stops until
+#$ DESCRIPTION: you set the GPS port in the Ports tab to the new rate.
+#$ DESCRIPTION: Use a baud rate option only if the module keeps its settings when the power is
+#$ DESCRIPTION: off (flash or backup battery). Other modules start at their default rate again
+#$ DESCRIPTION: after each power-up, so the GPS port must stay at that default rate.
+#$ DESCRIPTION: Betaflight sends the stored command each time the GPS connects. A module without
+#$ DESCRIPTION: flash gets only that command after a power-up, not the ones applied before it.
 #$ DESCRIPTION: This preset resets the GPS and GPS Rescue settings to defaults, then selects the
 #$ DESCRIPTION: NMEA provider and turns the GPS feature on.
 #$ DESCRIPTION:
@@ -53,52 +58,52 @@ set gps_auto_config = OFF
 set gps_provider = NMEA
 feature GPS
 
-#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Choose one: output messages, or baud rate and update rate
-    #$ OPTION BEGIN (UNCHECKED): Mediatek: output messages (needed once)
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Choose one: output messages, baud rate or update rate
+    #$ OPTION BEGIN (UNCHECKED): Mediatek: output messages
         set gps_nmea_custom_commands = $PMTK314,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0*28
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): GoTop: output messages (needed once)
+    #$ OPTION BEGIN (UNCHECKED): GoTop: output messages
         set gps_nmea_custom_commands = $PGKC242,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*37
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): Mediatek: 38400 baud, 5 Hz
-        set gps_nmea_custom_commands = $PMTK251,38400*27 $PMTK220,200*2C
+    #$ OPTION BEGIN (UNCHECKED): Mediatek: 38400 baud
+        set gps_nmea_custom_commands = $PMTK251,38400*27
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): GoTop: 38400 baud, 5 Hz
-        set gps_nmea_custom_commands = $PMTK251,38400*27 $PGKC101,200*31
+    #$ OPTION BEGIN (UNCHECKED): GoTop: 38400 baud
+        set gps_nmea_custom_commands = $PMTK251,38400*27
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): Mediatek: 57600 baud, 5 Hz
-        set gps_nmea_custom_commands = $PMTK251,57600*2C $PMTK220,200*2C
+    #$ OPTION BEGIN (UNCHECKED): Mediatek: 57600 baud
+        set gps_nmea_custom_commands = $PMTK251,57600*2C
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): GoTop: 57600 baud, 5 Hz
-        set gps_nmea_custom_commands = $PGKC147,57600*35 $PGKC101,200*31
+    #$ OPTION BEGIN (UNCHECKED): GoTop: 57600 baud
+        set gps_nmea_custom_commands = $PGKC147,57600*35
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): Mediatek: 57600 baud, 10 Hz
-        set gps_nmea_custom_commands = $PMTK251,57600*2C $PMTK220,100*2F
+    #$ OPTION BEGIN (UNCHECKED): Mediatek: 115200 baud
+        set gps_nmea_custom_commands = $PMTK251,115200*1F
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): GoTop: 57600 baud, 10 Hz
-        set gps_nmea_custom_commands = $PGKC147,57600*35 $PGKC101,100*32
+    #$ OPTION BEGIN (UNCHECKED): GoTop: 115200 baud
+        set gps_nmea_custom_commands = $PGKC147,115200*06
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): Mediatek: 115200 baud, 5 Hz
-        set gps_nmea_custom_commands = $PMTK251,115200*1F $PMTK220,200*2C
+    #$ OPTION BEGIN (UNCHECKED): Mediatek: 5 Hz update rate
+        set gps_nmea_custom_commands = $PMTK220,200*2C
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): GoTop: 115200 baud, 5 Hz
-        set gps_nmea_custom_commands = $PGKC147,115200*06 $PGKC101,200*31
+    #$ OPTION BEGIN (UNCHECKED): GoTop: 5 Hz update rate
+        set gps_nmea_custom_commands = $PGKC101,200*31
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): Mediatek: 115200 baud, 10 Hz
-        set gps_nmea_custom_commands = $PMTK251,115200*1F $PMTK220,100*2F
+    #$ OPTION BEGIN (UNCHECKED): Mediatek: 10 Hz update rate
+        set gps_nmea_custom_commands = $PMTK220,100*2F
     #$ OPTION END
 
-    #$ OPTION BEGIN (UNCHECKED): GoTop: 115200 baud, 10 Hz
-        set gps_nmea_custom_commands = $PGKC147,115200*06 $PGKC101,100*32
+    #$ OPTION BEGIN (UNCHECKED): GoTop: 10 Hz update rate
+        set gps_nmea_custom_commands = $PGKC101,100*32
     #$ OPTION END
 #$ OPTION_GROUP END
