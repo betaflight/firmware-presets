@@ -72,7 +72,7 @@ feature GPS
     #$ OPTION END
 
     #$ OPTION BEGIN (UNCHECKED): GoTop: 38400 baud
-        set gps_nmea_custom_commands = $PMTK251,38400*27
+        set gps_nmea_custom_commands = $PGKC147,38400*3E
     #$ OPTION END
 
     #$ OPTION BEGIN (UNCHECKED): Mediatek: 57600 baud
