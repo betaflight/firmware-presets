@@ -6,9 +6,9 @@
 #$ KEYWORDS: defaults, reset, blackbox, logging, log
 #$ AUTHOR: Betaflight
 #$ DESCRIPTION: Resets the 4.3 blackbox settings back to defaults.
+#$ DESCRIPTION: The logging device is left as it is, because its default depends on the board.
 
 set blackbox_sample_rate = 1/4
-set blackbox_device = SPIFLASH
 set blackbox_disable_pids = OFF
 set blackbox_disable_rc = OFF
 set blackbox_disable_setpoint = OFF

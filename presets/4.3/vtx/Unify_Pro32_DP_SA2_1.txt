@@ -5,11 +5,12 @@
 #$ FIRMWARE_VERSION: 4.5
 #$ FIRMWARE_VERSION: 2025.12
 #$ FIRMWARE_VERSION: 2026.6
+#$ FIRMWARE_VERSION: 2026.12
 #$ CATEGORY: VTX
 #$ STATUS: COMMUNITY
 #$ KEYWORDS:  vtx, vtx table, tbs, unify , pro32, DP, SA 2.1
 #$ AUTHOR: andybrwr
-#$ DESCRIPTION: VTX table for TBS Unify Pro32 DP SA 2.1. NOTE 1. Max power set to 65dB as it will force the VTX to output max power. NOTE 2. This table is as provided by the manufacturer.
+#$ DESCRIPTION: VTX table for TBS Unify Pro32 DP SA 2.1. NOTE 1. The power values are the seven dBm levels the VTX reports over SmartAudio 2.1 (25 mW to 3 W). NOTE 2. The bands are as provided by the manufacturer.
 #$ DESCRIPTION: !!! Make sure to use the correct broadband antenna to avoid damaging the VTX !!!
 #$ DESCRIPTION: The information provided on this preset is for educational and entertainment purposes only. Betaflight makes no representations as to the safety or legality of the use of any information provided herein. End users assume all responsibility and liability for ensuring they are complying with all relevant laws and regulations.
 #$ DESCRIPTION: ----------
@@ -27,6 +28,6 @@ vtxtable band 4 FATSHARK F FACTORY 5740 5760 5780 5800 5820 5840 5860 5880
 vtxtable band 5 RACEBAND R FACTORY 5658 5695 5732 5769 5806 5843 5880 5917
 vtxtable band 6 RACE_LOW L FACTORY 5362 5399 5436 5473 5510 5547 5584 5621
 
-vtxtable powerlevels 8
-vtxtable powervalues 10 14 20 23 26 27 30 65
-vtxtable powerlabels 10 25 100 200 400 500 999 3k
+vtxtable powerlevels 7
+vtxtable powervalues 14 20 23 26 29 32 35
+vtxtable powerlabels 25 100 200 400 800 1k6 3k

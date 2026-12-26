@@ -21,7 +21,7 @@ set gps_use_3d_speed = OFF
 set gps_sbas_integrity = OFF
 set gps_ublox_utc_standard = AUTO
 
-set gps_rescue_min_start_dist = 30
+set gps_rescue_min_start_dist = 15
 set gps_rescue_alt_mode = MAX_ALT
 set gps_rescue_initial_climb = 10
 set gps_rescue_ascend_rate = 750
