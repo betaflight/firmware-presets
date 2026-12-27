@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const path = require("path");
 
 // version -> Set of setting names, read once from indexer/firmware_settings/<version>.txt
-const firmwareSettingsCache = {};
+const firmwareSettingsCache = Object.create(null);
 
 class PresetsFile
 {
@@ -94,8 +94,8 @@ class PresetsFile
         const settingsToCheck = [...this._skipSettings];
 
         for (const include of this._skipIncludes) {
-            for (const name of PresetsFile._collectSetCommands(include.path, new Set())) {
-                settingsToCheck.push({ line: `${include.line} (${include.path})`, name: name });
+            for (const setting of PresetsFile._collectSetCommands(include.path, new Set())) {
+                settingsToCheck.push({ line: `${include.line} (${setting.filePath}, line ${setting.line})`, name: setting.name });
             }
         }
 
@@ -128,21 +128,22 @@ class PresetsFile
         }
         visited.add(filePath);
 
-        const names = [];
+        const commands = [];
+        const lines = fs.readFileSync(filePath, "utf-8").split("\n");
 
-        for (const rawLine of fs.readFileSync(filePath, "utf-8").split("\n")) {
+        for (const [index, rawLine] of lines.entries()) {
             const line = rawLine.trim();
             const setMatch = /^set\s+([^\s=]+)/i.exec(line);
-            const includeMatch = /^#\$\s*include:\s*(\S+)$/i.exec(line);
+            const includeMatch = /^#\$\s*include:\s*(\S.*)$/i.exec(line);
 
             if (setMatch) {
-                names.push(setMatch[1].toLowerCase());
+                commands.push({ filePath, line: index + 1, name: setMatch[1].toLowerCase() });
             } else if (includeMatch) {
-                names.push(...PresetsFile._collectSetCommands(includeMatch[1], visited));
+                commands.push(...PresetsFile._collectSetCommands(includeMatch[1], visited));
             }
         }
 
-        return names;
+        return commands;
     }
 
     static _loadFirmwareSettings(version, settings)
