@@ -15,6 +15,7 @@
 #$ DESCRIPTION: Some BAND_E channels repeat a frequency. This is how the manufacturer's US table is written.
 #$ DESCRIPTION: The existing VTX table is replaced. Check the selected VTX band, channel and power after applying. The UART and its SmartAudio peripheral setting are not changed.
 #$ INCLUDE_DISCLAIMER: misc/disclaimer/en/vtxtable.txt
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/661
 
 #$ INCLUDE: presets/4.3/vtx/defaults_vtx_tables.txt
 
