@@ -1,0 +1,32 @@
+#$ TITLE: XILO Stax 25-600mW VTX table - SA 2.1
+#$ FIRMWARE_VERSION: 4.2
+#$ FIRMWARE_VERSION: 4.3
+#$ FIRMWARE_VERSION: 4.4
+#$ FIRMWARE_VERSION: 4.5
+#$ FIRMWARE_VERSION: 2025.12
+#$ FIRMWARE_VERSION: 2026.6
+#$ FIRMWARE_VERSION: 2026.12
+#$ CATEGORY: VTX
+#$ STATUS: COMMUNITY
+#$ KEYWORDS: vtx, vtx table, vtxtable, xilo, stax, getfpv, smartaudio, SA 2.1
+#$ AUTHOR: joshuabardwell
+#$ DESCRIPTION: VTX table for the XILO Stax 5.8GHz video transmitter (25, 100, 200 and 600 mW) with SmartAudio 2.1. This is the US 37 channel table provided by GetFPV.
+#$ DESCRIPTION: Older XILO Stax units with a SmartAudio version before 2.1 need a different table. Do not use this preset with them.
+#$ DESCRIPTION: Some BAND_E channels repeat a frequency. This is how the manufacturer's US table is written.
+#$ DESCRIPTION: The existing VTX table is replaced. Check the selected VTX band, channel and power after applying. The UART and its SmartAudio peripheral setting are not changed.
+#$ INCLUDE_DISCLAIMER: misc/disclaimer/en/vtxtable.txt
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/661
+
+#$ INCLUDE: presets/4.3/vtx/defaults_vtx_tables.txt
+
+# vtxtable
+vtxtable bands 5
+vtxtable channels 8
+vtxtable band 1 BAND_A   A CUSTOM 5865 5845 5825 5805 5785 5765 5745 5725
+vtxtable band 2 BAND_B   B CUSTOM 5733 5752 5771 5790 5809 5828 5847 5866
+vtxtable band 3 BAND_E   E CUSTOM 5705 5685 5665 5665 5885 5905 5905 5905
+vtxtable band 4 AIRWAVE  F CUSTOM 5740 5760 5780 5800 5820 5840 5860 5880
+vtxtable band 5 RACEBAND R CUSTOM 5658 5695 5732 5769 5806 5843 5880 5917
+vtxtable powerlevels 4
+vtxtable powervalues 14 20 23 28
+vtxtable powerlabels 25 100 200 600
