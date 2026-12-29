@@ -1,11 +1,10 @@
 #$ TITLE: Reset ALL RC link related settings
 #$ FIRMWARE_VERSION: 2025.12
-#$ FIRMWARE_VERSION: 2026.6
 #$ CATEGORY: RC_LINK
 #$ STATUS: OFFICIAL
 #$ KEYWORDS: defaults, reset, rc link, rc_link
 #$ AUTHOR: Betaflight
-#$ DESCRIPTION: Resets all RC Link related parameters to 2025.12 and 2026.6 defaults.
+#$ DESCRIPTION: Resets all RC Link related parameters to 2025.12 defaults.
 #$ DESCRIPTION: Does NOT reset serial port settings or Rx Link mode (TAER / AETR etc).
 #$ DESCRIPTION: Sets the receiver provider to CRSF, the default on builds that include CRSF.
 #$ WARNING: This presets resets settings for ALL protocols and unbinds SPI receivers.
@@ -14,7 +13,10 @@
 set feedforward_averaging = 2_POINT
 set feedforward_smooth_factor = 65
 set feedforward_jitter_factor = 7
+set feedforward_transition = 0
 set rc_smoothing = ON
+set rc_smoothing_auto_factor = 30
+set rc_smoothing_auto_factor_throttle = 30
 
 set serialrx_provider = CRSF
 set serialrx_inverted = OFF
@@ -44,6 +46,13 @@ set pid_in_tlm = OFF
 set report_cell_voltage = OFF
 set ibus_sensor = 1,2,3,0,0,0,0,0,0,0,0,0,0,0,0
 set mavlink_mah_as_heading_divisor = 0
+set mavlink_min_txbuff = 35
+set mavlink_ext_status_rate = 2
+set mavlink_rc_chan_rate = 1
+set mavlink_pos_rate = 2
+set mavlink_extra1_rate = 2
+set mavlink_extra2_rate = 2
+set mavlink_extra3_rate = 1
 
 set telemetry_disabled_voltage = OFF
 set telemetry_disabled_current = OFF
