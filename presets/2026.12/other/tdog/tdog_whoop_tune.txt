@@ -1,0 +1,177 @@
+#$ TITLE: TDog Ultralight 65mm V2 Tune 2026.12
+#$ FIRMWARE_VERSION: 2026.12
+#$ CATEGORY: OTHER
+#$ STATUS: COMMUNITY
+#$ KEYWORDS: tdog, xer, ultralight, tune, 1S, race, whoop, 65mm, brushless
+#$ AUTHOR: xer
+
+#$ PARSER: MARKED
+
+#$ DESCRIPTION:
+#$ DESCRIPTION: <img src="https://github.com/user-attachments/assets/f4ba237a-ea78-4cb8-8b5a-8148b4a6ffdf" alt="TDog" width="50%" style="display: block; margin-left: auto; margin-right: auto; margin-top: 5px;"/>
+#$ DESCRIPTION:
+#$ DESCRIPTION: <h1 style="font-size: 1.6em; font-weight: bold;">TDog Ultralight 65mm V2 Tune</h1>
+#$ DESCRIPTION: <br>
+#$ DESCRIPTION:
+#$ DESCRIPTION: This 1S whoop racing tune was developed on the [TDog Ultralight 65mm V2](https://tdogfpv.com/products/custom-ultralight-65mm-1s-analog-fpv-race-whoop-built-by-tdog-fpv). It is a slider tune with low-latency filters, so it can be adjusted from the sliders.
+#$ DESCRIPTION:
+#$ DESCRIPTION: <br>
+#$ DESCRIPTION:
+#$ DESCRIPTION: <h1 style="font-size: 1.3em; font-weight: bold;">Build:</h1>
+#$ DESCRIPTION:
+#$ DESCRIPTION:
+#$ DESCRIPTION: This is the build the tune was made on. Your build doesn't have to match it exactly; similar 65mm 1S race whoops should fly well too.
+#$ DESCRIPTION:
+#$ DESCRIPTION: - **Frame:** BetaFPV Air65 Champion
+#$ DESCRIPTION: - **FC:** BetaFPV Air 4in1
+#$ DESCRIPTION: - **Motors:** RCinpower 34,500 kV
+#$ DESCRIPTION: - **Props:** HQProp 31mm 1.2x0.9x3
+#$ DESCRIPTION: - **Camera:** weBLEEDfpv BLEEDeye
+#$ DESCRIPTION: - **Receiver:** BetaFPV Lite RX (ELRS)
+#$ DESCRIPTION: - **Battery:** 1S w/ BT2.0 pigtail
+#$ DESCRIPTION: - **Weight:** about 14 g
+#$ DESCRIPTION:
+#$ DESCRIPTION: <br>
+#$ DESCRIPTION:
+#$ DESCRIPTION: <h1 style="font-size: 1.3em; font-weight: bold;">What it sets:</h1>
+#$ DESCRIPTION:
+#$ DESCRIPTION: <ul>
+#$ DESCRIPTION: <li><strong>Filters:</strong> gyro lowpass off, 2 dynamic notches (Q 175, max 550 Hz), RPM filter on 1 harmonic, D-term lowpass slider 1.25</li>
+#$ DESCRIPTION: <li><strong>PIDs:</strong> sliders PI 0.95, I 1.05, D 1.10, D Max 0.60, FF 1.20, pitch D 0.85</li>
+#$ DESCRIPTION: <li><strong>Feedforward:</strong> boost 18, max rate limit 100</li>
+#$ DESCRIPTION: <li><strong>Motors:</strong> throttle boost off, dynamic idle 8,000 rpm (P gain 35), bidirectional DShot on, 12 pole motors</li>
+#$ DESCRIPTION: <li><strong>Recommended (on by default):</strong><ul>
+#$ DESCRIPTION: <li>PID loop at half the gyro rate (4k with an 8k gyro)</li>
+#$ DESCRIPTION: <li>DShot300</li>
+#$ DESCRIPTION: <li>Airmode off</li>
+#$ DESCRIPTION: <li>RC smoothing off</li>
+#$ DESCRIPTION: <li>Feedforward smoothing 60, jitter 3</li>
+#$ DESCRIPTION: </ul></li>
+#$ DESCRIPTION: <li><strong>Optional setup (off by default):</strong><ul>
+#$ DESCRIPTION: <li>Props out (check motor direction!)</li>
+#$ DESCRIPTION: <li>Board flipped (gyro + motors)</li>
+#$ DESCRIPTION: <li>Cells 4.40 / 3.50 / 3.30 V</li>
+#$ DESCRIPTION: <li>Blackbox off</li>
+#$ DESCRIPTION: <li>Telemetry off</li>
+#$ DESCRIPTION: <li>RSSI dBm alarm -60</li>
+#$ DESCRIPTION: </ul></li>
+#$ DESCRIPTION: </ul>
+#$ DESCRIPTION:
+#$ DESCRIPTION: <br>
+#$ DESCRIPTION:
+#$ DESCRIPTION: <h1 style="font-size: 1.3em; font-weight: bold;">Things to note:</h1>
+#$ DESCRIPTION:
+#$ DESCRIPTION:
+#$ DESCRIPTION: - **This tune uses RPM filtering**, so it turns on bidirectional DShot. Make sure your ESC firmware supports it
+#$ DESCRIPTION: - Tuned on Betaflight 2026.6. The 2025.12 and 2026.12 versions use the same tune
+#$ DESCRIPTION: - "Board flipped (gyro + motors)" is for an FC mounted upside down. It rolls the board alignment 180° and sets motor order to 2,3,0,1. **It's off by default, so only tick it if your FC and motors are set up like TDog's**, or the quad can flip on arming
+#$ DESCRIPTION: - The "Cells" option only sets the active battery profile
+#$ DESCRIPTION: - It doesn't set up rates, switches, receiver or VTX
+#$ DESCRIPTION: - To test, arm with props on, it should **sound clean with no grinding**. Then hover test
+#$ DESCRIPTION: - **If anything is off, don't fly it!!**
+
+#$ DISCUSSION: https://github.com/betaflight/firmware-presets/pull/660
+#$ FORCE_OPTIONS_REVIEW: TRUE
+
+#$ WARNING: This tune needs RPM filtering. It turns on bidirectional DShot. Make sure that your ESC firmware supports it.
+#$ INCLUDE: presets/2026.12/tune/defaults.txt
+#$ INCLUDE: presets/2026.12/filters/defaults.txt
+
+# -- Gyro lowpass filters (off) --
+set simplified_gyro_filter = OFF
+set gyro_lpf1_static_hz = 0
+set gyro_lpf1_dyn_min_hz = 0
+set gyro_lpf1_dyn_max_hz = 0
+set gyro_lpf2_static_hz = 0
+
+# -- Gyro dynamic notches --
+set dyn_notch_count = 2
+set dyn_notch_q = 175
+set dyn_notch_max_hz = 550
+
+# -- Dterm filtering --
+set simplified_dterm_filter_multiplier = 125
+set dterm_lpf1_dyn_min_hz = 93
+set dterm_lpf1_dyn_max_hz = 187
+set dterm_lpf1_static_hz = 93
+set dterm_lpf2_static_hz = 187
+
+# -- RPM filtering --
+set rpm_filter_harmonics = 1
+set motor_poles = 12
+set dshot_bidir = ON
+
+# -- Feedforward --
+set feedforward_boost = 18
+set feedforward_max_rate_limit = 100
+
+# -- Misc --
+set throttle_boost = 0
+
+# -- Dynamic idle --
+set dyn_idle_min_rpm = 80
+set dyn_idle_p_gain = 35
+
+#$ OPTION_GROUP BEGIN: Recommended
+    #$ OPTION BEGIN (CHECKED): PID loop at half the gyro rate (4k with an 8k gyro)
+        set pid_process_denom = 2
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): DShot300
+        set motor_pwm_protocol = DSHOT300
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): Airmode off
+        feature -AIRMODE
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): RC smoothing off
+        set rc_smoothing = OFF
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): FF smoothing 60, jitter 3
+        set feedforward_smooth_factor = 60
+        set feedforward_jitter_factor = 3
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: Optional setup
+    #$ OPTION BEGIN (UNCHECKED): Props out (check motor direction!)
+        set yaw_motors_reversed = ON
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): Board flipped (gyro + motors)
+        set align_board_roll = 180
+        set align_board_pitch = 0
+        set align_board_yaw = 0
+        set motor_output_reordering = 2,3,0,1,4,5,6,7
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): Cells 4.40 / 3.50 / 3.30 V
+        set vbat_max_cell_voltage = 440
+        set vbat_warning_cell_voltage = 350
+        set vbat_min_cell_voltage = 330
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): Blackbox off
+        set blackbox_device = NONE
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): Telemetry off
+        feature -TELEMETRY
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): RSSI dBm alarm -60
+        set osd_rssi_dbm_alarm = -60
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+# -- PID values --
+set simplified_pids_mode = RPY
+set simplified_i_gain = 105
+set simplified_d_gain = 110
+set simplified_pi_gain = 95
+set simplified_d_max_gain = 60
+set simplified_feedforward_gain = 120
+set simplified_pitch_d_gain = 85
+simplified_tuning apply
