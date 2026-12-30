@@ -1,6 +1,7 @@
 #$ TITLE: Garban Official race rates
 #$ FIRMWARE_VERSION: 2025.12
 #$ FIRMWARE_VERSION: 2026.6
+#$ FIRMWARE_VERSION: 2026.12
 #$ CATEGORY: RATES
 #$ STATUS: COMMUNITY
 #$ KEYWORDS: racing, rates, DDC, Acrobaix, Garban
