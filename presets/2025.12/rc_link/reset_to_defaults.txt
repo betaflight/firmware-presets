@@ -14,9 +14,15 @@ set feedforward_averaging = 2_POINT
 set feedforward_smooth_factor = 65
 set feedforward_jitter_factor = 7
 set feedforward_transition = 0
+set feedforward_boost = 15
+set feedforward_yaw_hold_gain = 15
+set feedforward_yaw_hold_time = 100
 set rc_smoothing = ON
 set rc_smoothing_auto_factor = 30
 set rc_smoothing_auto_factor_throttle = 30
+set rc_smoothing_setpoint_cutoff = 0
+set rc_smoothing_throttle_cutoff = 0
+set rc_smoothing_debug_axis = ROLL
 
 set serialrx_provider = CRSF
 set serialrx_inverted = OFF
@@ -29,6 +35,7 @@ set airmode_start_throttle_percent = 25
 set rx_min_usec = 885
 set rx_max_usec = 2115
 set serialrx_halfduplex = OFF
+set crsf_use_negotiated_baud = OFF
 
 set rx_spi_protocol = V202_250K
 set rx_spi_bus = 0
