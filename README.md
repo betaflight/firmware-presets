@@ -309,6 +309,32 @@ Note 2: If an included Preset has options, those options will not be shown to th
 #$ INCLUDE: presets/4.3/category/preset_x.txt
 ```
 
+### SKIP_IF_MISSING
+Some settings exist only in some builds of the firmware: a feature compiled out takes its settings with it (for example `osd_use_quick_menu` only in some builds, `osd_rssi_dbm_alarm` only with a CRSF, ELRS or MAVLink receiver). On a build without the setting, `set` fails and the configurator shows the CLI errors dialog.
+
+Put such `set` commands in a `SKIP_IF_MISSING` block:
+```
+#$ SKIP_IF_MISSING BEGIN
+    set osd_use_quick_menu = ON
+    set osd_rssi_dbm_alarm = -60
+#$ SKIP_IF_MISSING END
+```
+
+- Before sending a `set` from the block, the configurator asks the flight controller whether it has the setting. If it does not, the line is skipped. If it does, the line is sent and any error, for example a value out of range, is shown as usual. Firmware older than 2026.12.1 cannot answer, so there the lines are sent as usual.
+- A block can contain `set` commands, comments, empty lines and `#$ INCLUDE`. An included preset gets the block for all its `set` commands.
+- A block can be inside an `OPTION`, and an `INCLUDE`d preset can have its own blocks. A block cannot contain an `OPTION` or `OPTION_GROUP` directive, and blocks cannot be nested in one file.
+
+```
+#$ OPTION BEGIN (CHECKED): Race Pro extras
+    #$ SKIP_IF_MISSING BEGIN
+        #$ INCLUDE: presets/2026.12/osd/race_pro_extras.txt
+    #$ SKIP_IF_MISSING END
+#$ OPTION END
+```
+
+- The check (`node indexer/check.js`) makes sure every setting in a block, included presets too, exists in a full firmware build of each `FIRMWARE_VERSION` of the preset, so a typo is not hidden. The lists are in `indexer/firmware_settings/<version>.txt`, made from `src/main/cli/settings.c` of every release of that version (of its maintenance branch, or `master`, before the first release). After a new firmware release, update them with `node indexer/update_firmware_settings.js [version ...]` (Node 18 or newer).
+- Configurators without SKIP_IF_MISSING support skip the `#$ SKIP_IF_MISSING` lines like any unknown directive and send the `set` commands as before.
+
 ## Credits
 
 The Preset system was developed by @limonspb for Betaflight 4.3.

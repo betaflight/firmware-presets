@@ -4,7 +4,8 @@
 	"description" : "Collection of CLI-based presets",
 	"scripts" : {
 		"index" : "node indexer/indexer.js",
-		"verify" : "node indexer/check.js"
+		"verify" : "node indexer/check.js",
+		"firmware-settings" : "node indexer/update_firmware_settings.js"
 	},
 	"repository" : {
 		"type" : "git",
